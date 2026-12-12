@@ -1,10 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createSSRApp, defineComponent, h, nextTick, ref, type Ref } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import {
   Skeleton, SkeletonIgnore, SkeletonKeep, SkeletonPlugin, SkeletonScope, SkeletonTheme, SkeletonUnite, useSkeleton, vSkeleton,
 } from '../../src';
+import { resetStylesheetCheck } from '../../src/utils/paint';
 
 const mounted: VueWrapper[] = [];
 function render(component: ReturnType<typeof defineComponent>, options: Parameters<typeof mount>[1] = {}) {
@@ -268,6 +269,32 @@ describe('useSkeleton() and markers', () => {
   });
 });
 
+describe('setup help', () => {
+  it('warns once, with the fix, when the stylesheet is not loaded', async () => {
+    resetStylesheetCheck();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(cardApp(ref(true)));
+    render(cardApp(ref(true)));
+    const calls = warn.mock.calls.filter(([m]) => String(m).includes('stylesheet'));
+    expect(calls).toHaveLength(1);
+    expect(String(calls[0][0])).toContain("import 'vue-skeletonix/style.css'");
+    expect(String(calls[0][0])).toContain('https://doc.react-skeletonix.devpranali.com/vue/quick-start');
+    warn.mockRestore();
+  });
+
+  it('does not warn when the stylesheet is loaded', () => {
+    resetStylesheetCheck();
+    const style = document.createElement('style');
+    style.textContent = '.skx-loading { --skx-_duration: 1.5s; }';
+    document.head.appendChild(style);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(cardApp(ref(true)));
+    expect(warn.mock.calls.filter(([m]) => String(m).includes('stylesheet'))).toHaveLength(0);
+    warn.mockRestore();
+    style.remove();
+  });
+});
+
 describe('server rendering', () => {
   it('renders the skeleton into the HTML (component and directive)', async () => {
     const app = createSSRApp({
@@ -278,5 +305,31 @@ describe('server rendering', () => {
     const html = await renderToString(app);
     expect(html).toMatch(/<div[^>]*class="skx-loading skx-v-pulse skx-wrapper skx-animate"[^>]*aria-busy="true"[^>]*inert/);
     expect(html).toMatch(/<article[^>]*class="skx-loading skx-v-shimmer skx-animate"/);
+  });
+
+  it('after hydration, v-skeleton removes the server-rendered skeleton when loading ends', async () => {
+    const loading = ref(true);
+    const options = {
+      directives: { skeleton: vSkeleton },
+      components: { Skeleton },
+      setup: () => ({ loading }),
+      template: '<article class="card" v-skeleton="loading"><h3></h3></article><Skeleton :loading="loading"><p></p></Skeleton>',
+    };
+    const container = document.createElement('div');
+    container.innerHTML = await renderToString(createSSRApp(options));
+    document.body.appendChild(container);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    createSSRApp(options).mount(container); // hydrate
+    const mismatches = warn.mock.calls.filter(([m]) => String(m).includes('mismatch'));
+    warn.mockRestore();
+    expect(mismatches).toHaveLength(0);
+    const el = container.querySelector('article')!;
+    expect(el.classList).toContain('skx-loading');
+    expect(el.hasAttribute('data-allow-mismatch')).toBe(false);
+    loading.value = false;
+    await nextTick();
+    await nextTick();
+    expect(el.className).toBe('card');
+    expect(container.querySelector('.skx-loading, [data-skx], [inert], [aria-busy]')).toBeNull();
   });
 });

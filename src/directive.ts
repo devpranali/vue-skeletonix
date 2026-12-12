@@ -20,6 +20,8 @@ interface State {
 }
 
 const states = new WeakMap<HTMLElement, State>();
+/** Marks elements whose skeleton props were rendered on the server (see getSSRProps). */
+const SSR_MARKER = 'class,style,attribute';
 
 function parse(value: SkeletonDirectiveValue): { loading: boolean; own: SkeletonOptions } {
   if (value && typeof value === 'object') {
@@ -54,8 +56,17 @@ function update(el: HTMLElement, value: SkeletonDirectiveValue, instance: unknow
         if (current) update(el, current.value, current.instance);
       }, { deep: true });
     }
-    // Set by getSSRProps for hydration only; the directive owns these props from now on.
-    if (el.getAttribute('data-allow-mismatch') === 'class,style,attribute') el.removeAttribute('data-allow-mismatch');
+    // Hydrating server-rendered HTML: the server put the skeleton classes, variables and
+    // attributes on the element (getSSRProps). Remove them so the painter adds them
+    // again and therefore also removes them when loading ends.
+    if (el.getAttribute('data-allow-mismatch') === SSR_MARKER) {
+      el.removeAttribute('data-allow-mismatch');
+      Array.from(el.classList).filter((c) => c.startsWith('skx-')).forEach((c) => el.classList.remove(c));
+      Array.from(el.style).filter((p) => p.startsWith('--skx-')).forEach((p) => el.style.removeProperty(p));
+      if (!el.getAttribute('style')) el.removeAttribute('style');
+      el.removeAttribute('aria-busy');
+      el.removeAttribute('inert');
+    }
   }
   s.value = value;
   s.instance = instance;
@@ -107,6 +118,6 @@ export const vSkeleton: Directive<HTMLElement, SkeletonDirectiveValue> = {
     const o = resolveOptions(inherited(binding.instance), own);
     const props = loadingProps(o, 0, o.animate && !o.lazy);
     // The client render does not have these props until the directive runs.
-    return { ...props, class: props.class.join(' '), 'data-allow-mismatch': 'class,style,attribute' };
+    return { ...props, class: props.class.join(' '), 'data-allow-mismatch': SSR_MARKER };
   },
 };

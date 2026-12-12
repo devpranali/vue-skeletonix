@@ -14,5 +14,6 @@ First release, with the same engine and stylesheet as react-skeletonix and angul
   `surfaces`, `borderRadius`, `circle`, `container`, `randomWidth`, `excludeSelector`, `exceptTags`, `exceptTagGroups`.
 - `dynamic` (default `true`): only content waiting for data becomes skeleton; labels, headings and button captions stay visible.
 - Adaptive colours on coloured surfaces, SVG chart skeletons, gaps between touching blocks.
-- Server rendering (Vue SSR, Nuxt): the skeleton is in the server HTML and hydrates without mismatches.
+- Server rendering (Vue SSR, Nuxt): the skeleton is in the server HTML and hydrates without mismatches; `v-skeleton` takes over the server-rendered marks, so they are removed when loading ends.
+- A console warning, with the fix and a docs link, when the stylesheet is not loaded (the most common setup mistake).
 - ES module, CommonJS and UMD builds with TypeScript declarations; works from TypeScript and plain JavaScript.

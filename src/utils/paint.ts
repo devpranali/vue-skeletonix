@@ -57,6 +57,29 @@ export function loadingProps(o: ResolvedSkeletonOptions, index: number, animated
   };
 }
 
+export const DOCS_URL = 'https://doc.react-skeletonix.devpranali.com/vue';
+let stylesheetChecked = false;
+
+/**
+ * The most common setup mistake is forgetting the stylesheet: the skeleton then does
+ * nothing visible. Every loading root gets internal variables from style.css, so check
+ * once per page and explain the fix.
+ */
+function warnIfStylesheetMissing(root: Element): void {
+  if (stylesheetChecked || typeof getComputedStyle === 'undefined') return;
+  stylesheetChecked = true;
+  if (getComputedStyle(root).getPropertyValue('--skx-_duration').trim()) return;
+  console.warn(
+    "[vue-skeletonix] The stylesheet is not loaded, so skeletons are not visible. Import it once: import 'vue-skeletonix/style.css' " +
+      `(Nuxt: css: ['vue-skeletonix/style.css'] in nuxt.config.ts). See ${DOCS_URL}/quick-start`,
+  );
+}
+
+/** For tests: check for the stylesheet again. */
+export function resetStylesheetCheck(): void {
+  stylesheetChecked = false;
+}
+
 /**
  * Classifies the content of loading roots (browser only, after render) and, with
  * `lazy`, reports which roots are in the viewport. Removes everything it added on clear().
@@ -69,6 +92,7 @@ export class Decorator {
   decorate(roots: Element[], o: ResolvedSkeletonOptions, onVisible?: (index: number, visible: boolean) => void): void {
     this.clear();
     if (!roots.length) return;
+    warnIfStylesheetMissing(roots[0]);
     this.undo = decorateSubtrees(
       roots,
       [

@@ -37,8 +37,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run lint && npm run typecheck && npm run test",
-    "prepublishOnly": "npm run check && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run check:readme",
+    "prepublishOnly": "npm run check && npm run build",
+    "check:readme": "node scripts/check-readme.mjs"
   },
   "keywords": [
     "vue",
