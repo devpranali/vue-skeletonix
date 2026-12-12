@@ -54,17 +54,18 @@ describe('<Skeleton>', () => {
     expect(root.querySelector('.card')).not.toBeNull();
   });
 
-  it('classifies the content: values become skeleton, static UI stays visible (dynamic)', () => {
-    render(cardApp(ref(true)));
+  it('dynamic: true keeps static UI visible and draws the values', () => {
+    render(cardApp(ref(true), { dynamic: true }));
     expect(document.querySelector('.name')!.getAttribute('data-skx')).toBeTruthy();
     expect(document.querySelector('.bio')!.getAttribute('data-skx')).toBeTruthy();
     expect(document.querySelector('label')!.getAttribute('data-skeleton')).toBe('keep');
     expect(document.querySelector('button')!.getAttribute('data-skeleton')).toBe('keep');
   });
 
-  it('dynamic: false draws static UI too', () => {
-    render(cardApp(ref(true), { dynamic: false }));
+  it('by default (dynamic: false, like react-skeletonix) draws static UI too', () => {
+    render(cardApp(ref(true)));
     expect(document.querySelector('button')!.getAttribute('data-skx')).toBe('b');
+    expect(document.querySelector('label')!.getAttribute('data-skeleton')).toBeNull();
   });
 
   it('removes everything it added when loading ends, and keeps the component mounted', async () => {

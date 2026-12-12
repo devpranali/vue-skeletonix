@@ -12,7 +12,7 @@ First release, with the same engine and stylesheet as react-skeletonix and angul
 - `useSkeleton()`, `<SkeletonKeep>`, `<SkeletonIgnore>`, `<SkeletonUnite>` and `<SkeletonScope>` (for `<Teleport>` content).
 - Options: `variant`, `animate`, `duration`, `stagger`, `lazy`, `fillEmpty`, `dynamic`, `baseColor`, `highlightColor`, `colorScheme`,
   `surfaces`, `borderRadius`, `circle`, `container`, `randomWidth`, `excludeSelector`, `exceptTags`, `exceptTagGroups`.
-- `dynamic` (default `true`): only content waiting for data becomes skeleton; labels, headings and button captions stay visible.
+- `dynamic` (default `false`, like react-skeletonix): when `true`, only content waiting for data becomes skeleton; labels, headings and button captions stay visible.
 - Adaptive colours on coloured surfaces, SVG chart skeletons, gaps between touching blocks.
 - Server rendering (Vue SSR, Nuxt): the skeleton is in the server HTML and hydrates without mismatches; `v-skeleton` takes over the server-rendered marks, so they are removed when loading ends.
 - A console warning, with the fix and a docs link, when the stylesheet is not loaded (the most common setup mistake).
