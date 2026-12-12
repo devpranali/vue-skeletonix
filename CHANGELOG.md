@@ -1,0 +1,18 @@
+# Changelog
+
+## 1.0.0 (unreleased)
+
+First release, with the same engine and stylesheet as react-skeletonix and angular-skeletonix.
+
+### Added
+- `<Skeleton>`: wraps any content, including your own components, in a `display: contents` root; the components stay mounted when loading ends.
+- Lists: bind `data` and use the slot's `item`; `count` copies with `placeholder-data` while loading, no wrapper elements (valid inside `<tbody>`).
+- `v-skeleton` directive for a single element (`v-skeleton="loading"` or `v-skeleton="{ loading, ...options }"`).
+- `<SkeletonTheme>` and `SkeletonPlugin` (`app.use(SkeletonPlugin, options)`) for app-wide defaults; global registration with typed templates.
+- `useSkeleton()`, `<SkeletonKeep>`, `<SkeletonIgnore>`, `<SkeletonUnite>` and `<SkeletonScope>` (for `<Teleport>` content).
+- Options: `variant`, `animate`, `duration`, `stagger`, `lazy`, `fillEmpty`, `dynamic`, `baseColor`, `highlightColor`, `colorScheme`,
+  `surfaces`, `borderRadius`, `circle`, `container`, `randomWidth`, `excludeSelector`, `exceptTags`, `exceptTagGroups`.
+- `dynamic` (default `true`): only content waiting for data becomes skeleton; labels, headings and button captions stay visible.
+- Adaptive colours on coloured surfaces, SVG chart skeletons, gaps between touching blocks.
+- Server rendering (Vue SSR, Nuxt): the skeleton is in the server HTML and hydrates without mismatches.
+- ES module, CommonJS and UMD builds with TypeScript declarations; works from TypeScript and plain JavaScript.

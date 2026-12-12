@@ -1,0 +1,101 @@
+{
+  "name": "vue-skeletonix",
+  "version": "1.0.0",
+  "description": "Zero-config Vue 3 skeleton loader. Wrap any component and vue-skeletonix turns its real layout into an animated loading placeholder: text, images, buttons and nested components included. Shimmer, pulse, wave and blink animations. Works with TypeScript and JavaScript.",
+  "type": "module",
+  "main": "./dist/vue-skeletonix.cjs",
+  "module": "./dist/vue-skeletonix.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/vue-skeletonix.umd.js",
+  "jsdelivr": "./dist/vue-skeletonix.umd.js",
+  "style": "./dist/style.css",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/vue-skeletonix.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/vue-skeletonix.cjs"
+      }
+    },
+    "./style.css": "./dist/style.css",
+    "./dist/style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "nuxt",
+    "skeleton",
+    "skeleton-loader",
+    "skeleton-screen",
+    "skeleton-ui",
+    "vue-skeleton",
+    "vue-skeleton-loader",
+    "vue-loading-skeleton",
+    "skeleton-generator",
+    "vue-skeleton-generator",
+    "automatic-skeleton",
+    "automatic-skeleton-generator",
+    "auto-skeleton",
+    "loading",
+    "loading-states",
+    "placeholder",
+    "content-placeholder",
+    "content-loader",
+    "shimmer",
+    "pulse",
+    "zero-config",
+    "typescript",
+    "skeletonix"
+  ],
+  "author": {
+    "name": "Amit Kumar",
+    "url": "https://www.linkedin.com/in/amitkumar9297/"
+  },
+  "license": "MIT",
+  "homepage": "https://doc.react-skeletonix.devpranali.com/vue",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devpranali/vue-skeletonix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/devpranali/vue-skeletonix/issues"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^6.4.6",
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^3.2.7",
+    "vue": "^3.5.47",
+    "vue-tsc": "^2.2.12"
+  }
+}
