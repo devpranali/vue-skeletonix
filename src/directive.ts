@@ -1,4 +1,4 @@
-import type { ComponentInternalInstance, Directive, Ref } from 'vue';
+import { watch, type ComponentInternalInstance, type Directive, type Ref, type WatchStopHandle } from 'vue';
 import { resolveOptions, type ResolvedSkeletonOptions, type SkeletonOptions } from './options';
 import { SKELETON_OPTIONS } from './context';
 import { ElementPainter, loadingProps } from './utils/paint';
@@ -12,6 +12,11 @@ interface State {
   key: string;
   options: ResolvedSkeletonOptions | null;
   visible: boolean;
+  /** Latest binding, to repaint when the inherited theme changes. */
+  value: SkeletonDirectiveValue;
+  instance: unknown;
+  /** Stops watching the inherited theme. */
+  stop: WatchStopHandle | null;
 }
 
 const states = new WeakMap<HTMLElement, State>();
@@ -24,21 +29,36 @@ function parse(value: SkeletonDirectiveValue): { loading: boolean; own: Skeleton
   return { loading: !!value, own: {} };
 }
 
-/** Defaults from the nearest <SkeletonTheme> or the plugin, through the component that uses the directive. */
-function inherited(instance: unknown): SkeletonOptions | undefined {
+/**
+ * Defaults from the nearest <SkeletonTheme> (or the plugin) above the component that
+ * uses the directive. A directive cannot inject(), so it reads that component's provides.
+ */
+function themeOf(instance: unknown): Ref<SkeletonOptions> | undefined {
   const internal = (instance as { $?: ComponentInternalInstance } | null)?.$ as (ComponentInternalInstance & { provides?: Record<symbol, unknown> }) | undefined;
-  const provided = internal?.provides?.[SKELETON_OPTIONS as symbol] as Ref<SkeletonOptions> | undefined;
-  return provided?.value;
+  return internal?.provides?.[SKELETON_OPTIONS as symbol] as Ref<SkeletonOptions> | undefined;
 }
+
+const inherited = (instance: unknown): SkeletonOptions | undefined => themeOf(instance)?.value;
 
 function update(el: HTMLElement, value: SkeletonDirectiveValue, instance: unknown) {
   let s = states.get(el);
   if (!s) {
-    s = { painter: new ElementPainter(el), key: '', options: null, visible: false };
+    s = { painter: new ElementPainter(el), key: '', options: null, visible: false, value, instance, stop: null };
     states.set(el, s);
+    // The theme can change without the component that uses the directive re-rendering
+    // (e.g. a toolbar switching the variant): repaint when it does.
+    const theme = themeOf(instance);
+    if (theme) {
+      s.stop = watch(theme, () => {
+        const current = states.get(el);
+        if (current) update(el, current.value, current.instance);
+      }, { deep: true });
+    }
     // Set by getSSRProps for hydration only; the directive owns these props from now on.
     if (el.getAttribute('data-allow-mismatch') === 'class,style,attribute') el.removeAttribute('data-allow-mismatch');
   }
+  s.value = value;
+  s.instance = instance;
   const { loading, own } = parse(value);
   if (!loading) {
     if (s.options) s.painter.clear();
@@ -75,7 +95,9 @@ export const vSkeleton: Directive<HTMLElement, SkeletonDirectiveValue> = {
   mounted: (el, binding) => update(el, binding.value, binding.instance),
   updated: (el, binding) => update(el, binding.value, binding.instance),
   beforeUnmount: (el) => {
-    states.get(el)?.painter.clear();
+    const s = states.get(el);
+    s?.stop?.();
+    s?.painter.clear();
     states.delete(el);
   },
   // Server rendering: the root classes are in the HTML, so the first paint is a skeleton.
