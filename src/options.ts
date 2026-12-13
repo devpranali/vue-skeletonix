@@ -41,7 +41,7 @@ export interface SkeletonOptions {
    * a source stay visible; empty bindings, form fields, charts and media without a
    * source become skeleton. Mark placeholder text with `data-skeleton="dynamic"`.
    * List copies (`:data` with a scoped slot) are always fully drawn unless their own
-   * `dynamic` prop is set. Default `true`.
+   * `dynamic` prop is set. Default `false` (everything is drawn), the same as react-skeletonix.
    */
   dynamic?: boolean;
   /** Delay between copies in seconds (`true` = 0.1s). Default `true`. */
@@ -65,7 +65,7 @@ export const SKELETON_DEFAULTS: ResolvedSkeletonOptions = {
   colorScheme: 'light',
   surfaces: 'hidden',
   fillEmpty: true,
-  dynamic: true,
+  dynamic: false,
   stagger: true,
   lazy: false,
 };

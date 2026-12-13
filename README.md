@@ -22,7 +22,7 @@
 
 - ✅ **No extra work**: no placeholder components to build or keep in sync with your real UI
 - ✅ **Your layout stays the same**: nothing jumps when the data arrives
-- ✅ **Smart**: labels, headings and buttons stay readable; only the values that are still loading become grey
+- ✅ **Smart (optional)**: with `dynamic`, labels, headings and buttons stay readable and only the values that are still loading become grey
 - ✅ **TypeScript and JavaScript**: typed in templates, or use it from plain JavaScript and even a `<script>` tag
 - ✅ **Vue 3.3+, Nuxt and SSR**, lists and tables, charts, dark mode, accessible, no dependencies besides Vue
 
@@ -102,7 +102,7 @@ defineProps<{ user?: { name: string; email: string } }>();
   <article class="card">
     <h3>{{ user?.name }}</h3>          <!-- empty while loading: drawn as a grey line -->
     <p>{{ user?.email }}</p>
-    <button type="button">Follow</button>   <!-- fixed text: stays visible -->
+    <button type="button">Follow</button>   <!-- grey too; with `dynamic` it stays visible -->
   </article>
 </template>
 ```
@@ -198,17 +198,17 @@ import { vSkeleton } from 'vue-skeletonix';   // not needed with the plugin
 
 ## 6. What stays visible (`dynamic`)
 
-By default (`dynamic`, on), only content that is still waiting for data turns grey. Labels, headings, legends and button captions are already there while loading, so they stay readable:
+Off by default, exactly like react-skeletonix: everything inside a loading skeleton turns grey. Add `dynamic` and only content that is still waiting for data turns grey; labels, headings, legends and button captions are already there while loading, so they stay readable:
 
 ```vue
-<form v-skeleton="loading">
+<form v-skeleton="{ loading, dynamic: true }">
   <label>First name <input :value="profile?.firstName ?? ''" /></label>   <!-- label visible, input grey -->
   <button type="submit">Save</button>                                   <!-- visible -->
 </form>
 ```
 
 - Text that is placeholder data, or mixes data with fixed words (`{{ count }} reviews`), needs `data-skeleton="dynamic"` to be drawn grey.
-- `:dynamic="false"` turns everything grey, including fixed text.
+- Turn it on for a whole area or app with `<SkeletonTheme dynamic>` or `app.use(SkeletonPlugin, { dynamic: true })`.
 
 📖 More: [Static UI and dynamic content](https://doc.react-skeletonix.devpranali.com/vue/guides#static-and-dynamic)
 
@@ -235,7 +235,7 @@ Set defaults for a whole area, or the whole app, with `<SkeletonTheme>` (or the 
 | `variant` | `'shimmer'` | Animation: `'shimmer'`, `'pulse'`, `'wave'`, `'blink'` or `'none'` |
 | `surfaces` | `'hidden'` | Cards and panels: `'hidden'`, keep their border (`'outlined'`), or keep the whole card (`'visible'`) |
 | `color-scheme` | `'light'` | `'light'`, `'dark'`, or `'auto'` (follows the system) |
-| `dynamic` | `true` | Keep fixed text visible; only loading values turn grey |
+| `dynamic` | `false` | `true`: keep fixed text visible; only loading values turn grey |
 | `animate` | `true` | `false` for static grey blocks |
 | `duration` | `1.5` | Animation length in seconds |
 | `random-width` | `false` | Vary line widths: `true` or `[min, max]` percent |
@@ -268,7 +268,7 @@ Set defaults for a whole area, or the whole app, with `<SkeletonTheme>` (or the 
 | :--- | :--- | :--- |
 | Nothing turns grey, and the console says the stylesheet is not loaded | `style.css` is not imported | `import 'vue-skeletonix/style.css'` once (Nuxt: `css: ['vue-skeletonix/style.css']`) |
 | An empty `<span>` or `<strong>` is invisible while loading | an empty inline element has no size | use a block element (`<p>`, `<h3>`, `<div>`), or give it placeholder text with `data-skeleton="dynamic"` |
-| Labels or buttons should be grey too | `dynamic` keeps fixed text visible | `:dynamic="false"` |
+| Labels or buttons should stay visible | by default everything turns grey (like react-skeletonix) | add `dynamic` |
 | Placeholder text stays visible instead of turning grey | with `dynamic`, text that is already there counts as fixed | add `data-skeleton="dynamic"` to it |
 | `<div>` inside `<tbody>` warning / broken table | a wrapper element in a table | use list mode (`:data`), or `:show-wrapper="false"` |
 | `useSkeleton()` is always `false` | it was used inside `v-skeleton` | a directive cannot share state with children: use `<Skeleton>` there |
@@ -341,7 +341,7 @@ Key facts for generating correct code:
 2. Wrap components: `<Skeleton :loading="loading"><MyComponent :data="data" /></Skeleton>`, with `data` `undefined` while loading. The components need no changes.
 3. Lists: `<Skeleton :loading :data="items" :count="5" v-slot="{ item }">`; `item` is `null` (or `placeholder-data`) while loading. No wrapper element is added.
 4. One element: `v-skeleton="loading"` or `v-skeleton="{ loading, ...options }"`.
-5. Options are props in kebab-case (`random-width`, `color-scheme`) and camelCase in objects (`randomWidth`). Defaults: `variant: 'shimmer'`, `surfaces: 'hidden'`, `dynamic: true`.
+5. Options are props in kebab-case (`random-width`, `color-scheme`) and camelCase in objects (`randomWidth`). Defaults: `variant: 'shimmer'`, `surfaces: 'hidden'`, `dynamic: false` (all the same as react-skeletonix).
 6. `useSkeleton()` and `<SkeletonScope>` need a `<Skeleton>` component above them, not `v-skeleton`.
 7. Same engine and options as [react-skeletonix](https://www.npmjs.com/package/react-skeletonix) and [angular-skeletonix](https://www.npmjs.com/package/angular-skeletonix).
 
