@@ -357,6 +357,8 @@ All evergreen browsers. Per-line text bars need the `lh` unit (Chrome 109+, Safa
 - Text next to form fields or blocks is drawn as a static bar: it does not shimmer.
 - Content kept with `<SkeletonKeep>` is visible but not interactive while loading (the skeleton is `inert`).
 - In list mode, a row component with several root elements does not receive the skeleton classes; give it one root.
+- `v-skeleton` takes its defaults from `<SkeletonTheme>` components *above* the component that uses it (a theme rendered in the same template does not apply to it), and it follows theme changes.
+- A directive cannot provide anything to child components: `useSkeleton()` and `<SkeletonScope>` see the nearest `<Skeleton>` component, not `v-skeleton`. Use `<Skeleton>` when children need to know.
 
 ## Coming from react-skeletonix or angular-skeletonix
 

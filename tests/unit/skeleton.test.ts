@@ -209,6 +209,19 @@ describe('v-skeleton', () => {
     expect(document.querySelector('[data-skx], [inert], [aria-busy]')).toBeNull();
   });
 
+  it('follows <SkeletonTheme> changes without its own component re-rendering', async () => {
+    const variant = ref<'shimmer' | 'wave'>('shimmer');
+    // The directive's component does not depend on `variant`, so it never re-renders.
+    const Card = defineComponent({ directives: { skeleton: vSkeleton }, template: '<article v-skeleton="true"><p></p></article>' });
+    render(defineComponent({ setup: () => () => h(SkeletonTheme, { variant: variant.value }, () => h(Card)) }));
+    const el = document.querySelector('article')!;
+    expect(el.classList).toContain('skx-v-shimmer');
+    variant.value = 'wave';
+    await nextTick();
+    expect(el.classList).toContain('skx-v-wave');
+    expect(el.classList).not.toContain('skx-v-shimmer');
+  });
+
   it('keeps its classes when Vue re-renders the element class', async () => {
     const active = ref(false);
     render(defineComponent({
