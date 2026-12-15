@@ -57,7 +57,7 @@ export function loadingProps(o: ResolvedSkeletonOptions, index: number, animated
   };
 }
 
-export const DOCS_URL = 'https://doc.react-skeletonix.devpranali.com/vue';
+export const DOCS_URL = 'https://docs.skeletonix.devpranali.com/vue';
 let stylesheetChecked = false;
 
 /**
