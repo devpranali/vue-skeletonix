@@ -279,7 +279,7 @@ describe('setup help', () => {
     const calls = warn.mock.calls.filter(([m]) => String(m).includes('stylesheet'));
     expect(calls).toHaveLength(1);
     expect(String(calls[0][0])).toContain("import 'vue-skeletonix/style.css'");
-    expect(String(calls[0][0])).toContain('https://doc.react-skeletonix.devpranali.com/vue/quick-start');
+    expect(String(calls[0][0])).toContain('https://docs.skeletonix.devpranali.com/vue/quick-start');
     warn.mockRestore();
   });
 

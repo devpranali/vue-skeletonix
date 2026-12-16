@@ -44,7 +44,7 @@ blocks.forEach(({ lang, code }, i) => {
 console.log(`${blocks.length} code blocks checked`);
 
 // Links.
-const DOCS = 'https://doc.react-skeletonix.devpranali.com';
+const DOCS = 'https://docs.skeletonix.devpranali.com';
 const links = [...new Set([...readme.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]))];
 const docLinks = links.filter((l) => l.startsWith(DOCS));
 console.log(`${links.length} links, ${docLinks.length} to the docs site`);

@@ -7,11 +7,11 @@
 
 **Automatic skeleton loaders for Vue 3 and Nuxt.** Wrap any component in `<Skeleton>` and, while your data loads, it is shown as a grey placeholder with exactly the same layout: text becomes lines, images and buttons become blocks. You never draw a skeleton by hand.
 
-**📖 Documentation: [doc.react-skeletonix.devpranali.com/vue](https://doc.react-skeletonix.devpranali.com/vue)**
-&nbsp;·&nbsp; [Quick Start](https://doc.react-skeletonix.devpranali.com/vue/quick-start)
-&nbsp;·&nbsp; [Guides](https://doc.react-skeletonix.devpranali.com/vue/guides)
-&nbsp;·&nbsp; [13 Examples](https://doc.react-skeletonix.devpranali.com/vue/examples)
-&nbsp;·&nbsp; [API Reference](https://doc.react-skeletonix.devpranali.com/vue/api)
+**📖 Documentation: [docs.skeletonix.devpranali.com/vue](https://docs.skeletonix.devpranali.com/vue)**
+&nbsp;·&nbsp; [Quick Start](https://docs.skeletonix.devpranali.com/vue/quick-start)
+&nbsp;·&nbsp; [Guides](https://docs.skeletonix.devpranali.com/vue/guides)
+&nbsp;·&nbsp; [13 Examples](https://docs.skeletonix.devpranali.com/vue/examples)
+&nbsp;·&nbsp; [API Reference](https://docs.skeletonix.devpranali.com/vue/api)
 &nbsp;·&nbsp; [For AI assistants](#for-ai-assistants-and-llms)
 
 ```vue
@@ -70,7 +70,7 @@ createApp(App).use(SkeletonPlugin, { variant: 'pulse' }).mount('#app');
 
 Without the plugin, import what you use in each component: `import { Skeleton } from 'vue-skeletonix'`.
 
-📖 More: [Quick Start](https://doc.react-skeletonix.devpranali.com/vue/quick-start) (also for Nuxt and for use without a build step)
+📖 More: [Quick Start](https://docs.skeletonix.devpranali.com/vue/quick-start) (also for Nuxt and for use without a build step)
 
 ## 2. Wrap a component
 
@@ -115,7 +115,7 @@ How it works, in three sentences:
 
 JavaScript is the same without the types (`<script setup>`, `ref()` instead of `ref<…>()`).
 
-📖 More: [Wrapping components](https://doc.react-skeletonix.devpranali.com/vue/guides#wrapping-components)
+📖 More: [Wrapping components](https://docs.skeletonix.devpranali.com/vue/guides#wrapping-components)
 
 ## 3. Load data from an API
 
@@ -152,7 +152,7 @@ onMounted(async () => {
 | TanStack Query (Vue Query) | `isPending` (not `isFetching`, so a background refresh keeps the real data on screen) |
 | Pinia store | the store's `loading` state |
 
-📖 More: [Load data from an API](https://doc.react-skeletonix.devpranali.com/vue/guides#api-data) (fetch, a reusable composable, Nuxt, Vue Query, Pinia)
+📖 More: [Load data from an API](https://docs.skeletonix.devpranali.com/vue/guides#api-data) (fetch, a reusable composable, Nuxt, Vue Query, Pinia)
 
 ## 4. Lists and tables
 
@@ -172,7 +172,7 @@ Bind the array to `data` and use the slot's `item`. While loading, `count` place
 - `item` is `null` while loading (use `item?.name`), or pass `:placeholder-data="{ name: 'Loading name' }"` to give the lines a realistic width.
 - The slot also gives you `index` and `loading`.
 
-📖 More: [Lists and tables](https://doc.react-skeletonix.devpranali.com/vue/guides#lists-and-tables)
+📖 More: [Lists and tables](https://docs.skeletonix.devpranali.com/vue/guides#lists-and-tables)
 
 ## 5. One element: `v-skeleton`
 
@@ -210,7 +210,7 @@ Off by default, exactly like react-skeletonix: everything inside a loading skele
 - Text that is placeholder data, or mixes data with fixed words (`{{ count }} reviews`), needs `data-skeleton="dynamic"` to be drawn grey.
 - Turn it on for a whole area or app with `<SkeletonTheme dynamic>` or `app.use(SkeletonPlugin, { dynamic: true })`.
 
-📖 More: [Static UI and dynamic content](https://doc.react-skeletonix.devpranali.com/vue/guides#static-and-dynamic)
+📖 More: [Static UI and dynamic content](https://docs.skeletonix.devpranali.com/vue/guides#static-and-dynamic)
 
 ## 7. Options and themes
 
@@ -248,19 +248,19 @@ Set defaults for a whole area, or the whole app, with `<SkeletonTheme>` (or the 
 | `exclude-selector` | | Hide matching elements while loading (space kept) |
 | `except-tags` / `except-tag-groups` | | Tags shown as they are, e.g. `['button']` |
 
-📖 More: [Options, themes and defaults](https://doc.react-skeletonix.devpranali.com/vue/guides#defaults) · [all options](https://doc.react-skeletonix.devpranali.com/vue/api#options) · [dark mode](https://doc.react-skeletonix.devpranali.com/vue/guides#dark-mode)
+📖 More: [Options, themes and defaults](https://docs.skeletonix.devpranali.com/vue/guides#defaults) · [all options](https://docs.skeletonix.devpranali.com/vue/api#options) · [dark mode](https://docs.skeletonix.devpranali.com/vue/guides#dark-mode)
 
 ## 8. More features
 
 | Feature | How | Docs |
 | :--- | :--- | :--- |
-| Keep / hide / merge parts | `<SkeletonKeep>`, `<SkeletonIgnore>`, `<SkeletonUnite>`, or `data-skeleton="keep \| ignore \| unite"` | [Controlling what is drawn](https://doc.react-skeletonix.devpranali.com/vue/guides#controlling) |
-| Placeholder text in a child | `const { loading } = useSkeleton()` | [useSkeleton()](https://doc.react-skeletonix.devpranali.com/vue/guides#placeholder-text) |
-| Menus and dialogs in `<Teleport>` | wrap their content in `<SkeletonScope>` | [Teleport](https://doc.react-skeletonix.devpranali.com/vue/guides#teleport) |
-| Coloured cards and charts | `surfaces="visible"`; SVG charts keep their bars | [Surfaces and charts](https://doc.react-skeletonix.devpranali.com/vue/guides#surfaces-and-charts) |
-| Long lists | `lazy` | [Lists and tables](https://doc.react-skeletonix.devpranali.com/vue/guides#lists-and-tables) |
-| Nested skeletons | a `<Skeleton>` inside a `<Skeleton>` can load on its own | [Examples](https://doc.react-skeletonix.devpranali.com/vue/examples#nested) |
-| Accessibility | loading content is `inert` and `aria-busy`; respects reduced motion | [Accessibility](https://doc.react-skeletonix.devpranali.com/vue/guides#accessibility) |
+| Keep / hide / merge parts | `<SkeletonKeep>`, `<SkeletonIgnore>`, `<SkeletonUnite>`, or `data-skeleton="keep \| ignore \| unite"` | [Controlling what is drawn](https://docs.skeletonix.devpranali.com/vue/guides#controlling) |
+| Placeholder text in a child | `const { loading } = useSkeleton()` | [useSkeleton()](https://docs.skeletonix.devpranali.com/vue/guides#placeholder-text) |
+| Menus and dialogs in `<Teleport>` | wrap their content in `<SkeletonScope>` | [Teleport](https://docs.skeletonix.devpranali.com/vue/guides#teleport) |
+| Coloured cards and charts | `surfaces="visible"`; SVG charts keep their bars | [Surfaces and charts](https://docs.skeletonix.devpranali.com/vue/guides#surfaces-and-charts) |
+| Long lists | `lazy` | [Lists and tables](https://docs.skeletonix.devpranali.com/vue/guides#lists-and-tables) |
+| Nested skeletons | a `<Skeleton>` inside a `<Skeleton>` can load on its own | [Examples](https://docs.skeletonix.devpranali.com/vue/examples#nested) |
+| Accessibility | loading content is `inert` and `aria-busy`; respects reduced motion | [Accessibility](https://docs.skeletonix.devpranali.com/vue/guides#accessibility) |
 
 ## 9. Common problems
 
@@ -276,7 +276,7 @@ Set defaults for a whole area, or the whole app, with `<SkeletonTheme>` (or the 
 | The skeleton never ends after an error | `loading` was not reset | set `loading` to `false` in `finally` and show your error |
 | A list row component gets no skeleton | the component has several root elements | give it one root element |
 
-Still stuck? Read the [Guides](https://doc.react-skeletonix.devpranali.com/vue/guides) or [open an issue](https://github.com/devpranali/vue-skeletonix/issues).
+Still stuck? Read the [Guides](https://docs.skeletonix.devpranali.com/vue/guides) or [open an issue](https://github.com/devpranali/vue-skeletonix/issues).
 
 ## 10. API at a glance
 
@@ -292,7 +292,7 @@ Still stuck? Read the [Guides](https://doc.react-skeletonix.devpranali.com/vue/g
 
 `<Skeleton>` props: `loading`, `data`, `count` (default `1`), `placeholder-data` (default `null`), `show-wrapper` (default `true`), plus every option. Slot: `{ item, index, loading }`.
 
-📖 Full reference: [API Reference](https://doc.react-skeletonix.devpranali.com/vue/api)
+📖 Full reference: [API Reference](https://docs.skeletonix.devpranali.com/vue/api)
 
 ## 11. TypeScript, JavaScript and Nuxt
 
@@ -324,7 +324,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 });
 ```
 
-📖 More: [TypeScript and JavaScript](https://doc.react-skeletonix.devpranali.com/vue/guides#typescript-javascript) · [SSR and Nuxt](https://doc.react-skeletonix.devpranali.com/vue/guides#ssr)
+📖 More: [TypeScript and JavaScript](https://docs.skeletonix.devpranali.com/vue/guides#typescript-javascript) · [SSR and Nuxt](https://docs.skeletonix.devpranali.com/vue/guides#ssr)
 
 ---
 
@@ -332,8 +332,8 @@ export default defineNuxtPlugin((nuxtApp) => {
 
 The full documentation is available as plain Markdown:
 
-- All frameworks, one file: [llms-full.txt](https://doc.react-skeletonix.devpranali.com/llms-full.txt) · index: [llms.txt](https://doc.react-skeletonix.devpranali.com/llms.txt)
-- Vue pages: [vue.md](https://doc.react-skeletonix.devpranali.com/vue.md) · [quick-start.md](https://doc.react-skeletonix.devpranali.com/vue/quick-start.md) · [guides.md](https://doc.react-skeletonix.devpranali.com/vue/guides.md) · [examples.md](https://doc.react-skeletonix.devpranali.com/vue/examples.md) · [api.md](https://doc.react-skeletonix.devpranali.com/vue/api.md)
+- All frameworks, one file: [llms-full.txt](https://docs.skeletonix.devpranali.com/llms-full.txt) · index: [llms.txt](https://docs.skeletonix.devpranali.com/llms.txt)
+- Vue pages: [vue.md](https://docs.skeletonix.devpranali.com/vue.md) · [quick-start.md](https://docs.skeletonix.devpranali.com/vue/quick-start.md) · [guides.md](https://docs.skeletonix.devpranali.com/vue/guides.md) · [examples.md](https://docs.skeletonix.devpranali.com/vue/examples.md) · [api.md](https://docs.skeletonix.devpranali.com/vue/api.md)
 
 Key facts for generating correct code:
 
