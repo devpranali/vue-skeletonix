@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.1 (2026-12-17)
+
+### Fixed
+- Documentation links (README, package homepage and the missing-stylesheet console warning) point to the new site, https://docs.skeletonix.devpranali.com/vue.
+
+## 1.0.0 (2026-12-15)
 
 First release, with the same engine and stylesheet as react-skeletonix and angular-skeletonix.
 

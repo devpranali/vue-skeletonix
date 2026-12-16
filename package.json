@@ -1,6 +1,6 @@
 {
   "name": "vue-skeletonix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-config Vue 3 skeleton loader. Wrap any component and vue-skeletonix turns its real layout into an animated loading placeholder: text, images, buttons and nested components included. Shimmer, pulse, wave and blink animations. Works with TypeScript and JavaScript.",
   "type": "module",
   "main": "./dist/vue-skeletonix.cjs",
